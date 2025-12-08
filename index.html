@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Special Offer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .box {
+      background: white;
+      padding: 25px;
+      width: 90%;
+      max-width: 420px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    h2 {
+      margin: 0 0 10px;
+    }
+    p {
+      color: #444;
+    }
+    a.btn {
+      display: inline-block;
+      margin-top: 20px;
+      background: #0078ff;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      animation: pulse 1.5s infinite;
+    }
+    a.btn:hover {
+      background: #005ecc;
+    }
+    @keyframes pulse {
+      0%{transform:scale(1);}
+      50%{transform:scale(1.05);}
+      100%{transform:scale(1);}
+    }
+    #countdown {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #d10000;
+      font-size: 18px;
+      animation: blink 1.2s infinite alternate;
+    }
+    @keyframes blink {
+      from {opacity:1;}
+      to {opacity:0.4;}
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img src="https://via.placeholder.com/500x250?text=Special+Offer" alt="Special Offer">
+    <h2>Special Offer For You</h2>
+    <p>Click the button below to access this amazing product!</p>
+    <a class="btn" href="https://singingfiles.com/show.php?l=0&u=2474822&id=70076" target="_blank">
+      Access Offer Now
+    </a>
+    <div id="countdown">Offer expires in: <span id="timer"></span></div>
+  </div>
+
+  <script>
+    // Countdown timer (24 hours example)
+    const countdownHours = 24;
+    const endTime = new Date().getTime() + countdownHours*60*60*1000;
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const timeLeft = endTime - now;
+      if(timeLeft <= 0) {
+        document.getElementById('timer').innerHTML = 'Expired';
+        return;
+      }
+      const hours = Math.floor(timeLeft / (1000*60*60));
+      const minutes = Math.floor((timeLeft % (1000*60*60)) / (1000*60));
+      const seconds = Math.floor((timeLeft % (1000*60)) / 1000);
+      document.getElementById('timer').innerHTML = hours+'h '+minutes+'m '+seconds+'s';
+    }
+
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
